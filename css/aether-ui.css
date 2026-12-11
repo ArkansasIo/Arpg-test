@@ -3,3 +3,60 @@
 
 /* Keep the MMORPG chrome visibly mounted above the legacy game shell. */
 #aetherChrome{display:block!important;width:100%;z-index:100;position:relative;background:#090a10}#aetherChrome .ac-top{display:flex!important;visibility:visible!important;opacity:1!important}#aetherChrome .ac-dock{display:flex!important;visibility:visible!important;opacity:1!important}#aetherChrome button{cursor:pointer}
+
+/* Flat left-navigation game interface */
+#aetherChrome.ac-shell{display:grid!important;grid-template-columns:252px minmax(0,1fr);align-items:stretch;min-height:100vh;background:#0c111b;color:#e6e9ef;font-family:Inter,system-ui,Segoe UI,sans-serif;border-bottom:1px solid #2b3444}
+.ac-sidebar{position:sticky;top:0;height:100vh;min-height:560px;display:flex;flex-direction:column;background:#111824;border-right:1px solid #2c394c;z-index:120;padding:18px 12px 12px;overflow-y:auto}
+.ac-sidebar .ac-brand{padding:4px 8px 20px;border-bottom:1px solid #293447;font:700 15px system-ui;letter-spacing:1.5px;color:#e9d5a8}
+.ac-sidebar .ac-brand img{width:38px;height:38px}
+.ac-sidebar-label{font:700 9px system-ui;letter-spacing:2px;color:#728198;padding:18px 10px 8px}
+.ac-navigation{display:grid;gap:5px}
+.ac-navigation details{border:1px solid transparent;border-radius:7px;padding:3px;background:transparent}
+.ac-navigation details[open]{background:#151f2e;border-color:#26364b}
+.ac-navigation summary{list-style:none;cursor:pointer;padding:10px 10px;color:#d6deea;font:600 12px system-ui;border-radius:5px;user-select:none}
+.ac-navigation summary::-webkit-details-marker{display:none}
+.ac-navigation summary:after{content:"⌄";float:right;color:#7f8da2}
+.ac-navigation details:not([open]) summary:after{content:"›"}
+.ac-navigation summary:hover{background:#1c293b;color:#f2d59a}
+.ac-navigation details button{display:block;width:100%;text-align:left;border:0;border-radius:4px;background:transparent;color:#9eabc0;padding:8px 12px 8px 32px;font:500 11px system-ui;letter-spacing:0}
+.ac-navigation details button:hover{background:#202f43;color:#f0d49b}
+.ac-navigation details button.active{background:#27374d;color:#f3d89d;border-left:2px solid #c59a55}
+.ac-sidebar-foot{margin-top:auto;padding:15px 10px 5px;border-top:1px solid #293447;color:#8290a4;font:9px system-ui;letter-spacing:1px}
+.ac-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#63bf8c;margin-right:7px;box-shadow:0 0 8px #63bf8c66}
+.ac-main{min-width:0;display:flex;flex-direction:column;background:#0c111b}
+.ac-pagebar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 26px;background:#111824;border-bottom:1px solid #29374a}
+.ac-pagebar small{font:700 9px system-ui;letter-spacing:2px;color:#8392a8}
+.ac-pagebar h1{font:600 22px system-ui;color:#f0e4c8;margin:5px 0 0;letter-spacing:.2px}
+.ac-page-tools{display:flex;gap:7px}
+.ac-page-tools button,.ac-mobile-menu{background:#1b2738;border:1px solid #34465f;color:#cbd6e4;border-radius:5px;padding:8px 11px;font:11px system-ui}
+.ac-page-tools button:hover,.ac-mobile-menu:hover{background:#26364b;border-color:#b08a52}
+.ac-mobile-menu{display:none;font-size:17px}
+.ac-page{padding:24px 26px 30px;min-height:360px}
+#acBody{max-width:1250px;margin:0 auto}
+.ac-hero-card{display:flex;align-items:center;gap:18px;padding:20px 22px;margin-bottom:16px;background:#141f2e;border:1px solid #304159;border-radius:8px}
+.ac-avatar{width:64px;height:64px;display:grid;place-items:center;border-radius:8px;background:#26364b;border:1px solid #8e754d;color:#f0cd85;font-size:35px}
+.ac-hero-card small{font:700 9px system-ui;letter-spacing:1.5px;color:#c5a36b}
+.ac-hero-card h2{font:600 21px system-ui;margin:5px 0;color:#f0e4ce}
+.ac-hero-card p{font:11px system-ui;color:#9eabc0;margin:0}
+.ac-hero-cp{margin-left:auto;text-align:right}.ac-hero-cp small{display:block;color:#8796aa}.ac-hero-cp strong{font:700 21px system-ui;color:#e8c783}
+.ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ac-card{background:#131d2b;border:1px solid #2d3d53;border-radius:7px;padding:16px;min-width:0}
+.ac-card h3{font:600 13px system-ui;color:#e4c88f;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #2b394c}
+.ac-card p{font:12px/1.6 system-ui;color:#aeb9c9;margin:7px 0}
+.ac-card p b{float:right;color:#e5eaf1}
+.ac-action{margin-top:12px;background:#25354a;border:1px solid #526783;border-radius:4px;color:#e4d2aa;padding:8px 11px;font:11px system-ui}
+.ac-action:hover{background:#344962;border-color:#c29b5b}
+.ac-stat-large{font:700 24px system-ui;color:#e6d3a9}.ac-stat-large small{font-size:11px;color:#8292a8}
+.ac-progress{height:6px;background:#28374b;border-radius:8px;overflow:hidden;margin:10px 0}.ac-progress i{display:block;height:100%;background:#bc9457}
+.ac-intro{font:12px system-ui;color:#91a0b5;margin:0 0 14px}
+.ac-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.ac-slot{min-height:90px;background:#131d2b;border:1px solid #36475e;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.ac-slot span{font-size:25px;color:#e5c27e}.ac-slot small{font:10px system-ui;color:#bdc7d5;text-align:center;overflow-wrap:anywhere;padding:0 4px}
+.ac-slot.empty{opacity:.42}.ac-slot.rare{border-color:#428ac4}.ac-slot.epic{border-color:#9455bb}.ac-slot.legendary{border-color:#d49b3f}
+.ac-questlist{display:grid;gap:9px}.ac-questlist article{background:#131d2b;border:1px solid #2d3d53;border-radius:6px;padding:14px}.ac-questlist b{font:600 13px system-ui;color:#e4c88f}.ac-questlist p,.ac-questlist small{display:block;color:#9eabc0;font:11px system-ui;margin:6px 0}
+.ac-map{min-height:330px;background:radial-gradient(ellipse at 50% 35%,#273c3b,#151e29 65%,#101722);border:1px solid #425640;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ac-map>span{font-size:40px;color:#e7c67d}.ac-map>b{color:#f1d69e;letter-spacing:3px;margin-top:10px}.ac-map>small{color:#a8b3a8;margin:5px}
+.ac-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px;z-index:1}.ac-regions i{font:11px system-ui;color:#e3d0a4;background:#182431;border:1px solid #52634f;padding:8px 12px;font-style:normal;border-radius:4px}
+.ac-settings{display:grid;gap:12px;max-width:600px}.ac-settings label{display:flex;justify-content:space-between;padding:12px;background:#131d2b;border:1px solid #2d3d53;border-radius:5px;color:#d7e0eb;font:12px system-ui}.ac-settings p{color:#95a3b6;font:11px system-ui}.ac-settings button{justify-self:start;background:#48262b;border:1px solid #a65c53;color:#f0d9c7;padding:9px 12px}
+@media(max-width:800px){#aetherChrome.ac-shell{grid-template-columns:1fr}.ac-sidebar{position:fixed;left:0;top:0;bottom:0;width:270px;height:100dvh;transform:translateX(-105%);transition:transform .22s ease;box-shadow:15px 0 45px #0008}.ac-nav-open .ac-sidebar{transform:translateX(0)}.ac-mobile-menu{display:block}.ac-pagebar{padding:12px 15px}.ac-page{padding:16px 14px}.ac-pagebar h1{font-size:18px}}
+@media(max-width:560px){.ac-grid{grid-template-columns:1fr}.ac-hero-card{padding:13px;gap:10px}.ac-avatar{width:48px;height:48px;font-size:27px}.ac-hero-card h2{font-size:16px}.ac-hero-cp strong{font-size:16px}.ac-hero-cp small{font-size:8px}.ac-items{grid-template-columns:repeat(4,minmax(0,1fr))}.ac-page-tools button{padding:7px;font-size:9px}.ac-regions{grid-template-columns:1fr}}
