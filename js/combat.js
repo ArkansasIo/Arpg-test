@@ -4,7 +4,7 @@ const Combat={
   const base=boss?GameData.boss:GameData.enemies[Math.floor(Math.random()*GameData.enemies.length)];
   const scale=1+Math.floor(state.stage/5)*.22+(state.dungeon?state.dungeon.wave*.12:0);
   const hp=Math.floor(base.hp*scale);
-  state.enemy={...base,maxHp:hp,hp,x:canvas.width*.72,y:canvas.height*.48,attackTimer:0,windup:0,boss};
+  const angle=Math.random()*Math.PI*2,dist=260;const ex=Math.max(base.size,Math.min(canvas.width-base.size,state.x+Math.cos(angle)*dist)),ey=Math.max(base.size,Math.min(canvas.height-base.size,state.y+Math.sin(angle)*dist));state.enemy={...base,maxHp:hp,hp,x:ex,y:ey,attackTimer:0,windup:0,boss};
   return state.enemy;
  },
  hit(state,amount){
