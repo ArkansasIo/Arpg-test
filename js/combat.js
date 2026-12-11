@@ -11,12 +11,12 @@ const Combat={
   const e=state.enemy;if(!e)return null;
   e.hp=Math.max(0,e.hp-amount);
   if(e.hp>0)return null;
-  state.enemy=null;state.kills++;state.gold+=e.gold;state.xp+=e.xp;
+  state.enemy=null;window.AetherAudio?.sfx("loot");state.kills++;state.gold+=e.gold;state.xp+=e.xp;
   state.log.unshift(`Defeated ${e.name} · +${e.xp} XP · +${e.gold} gold`);
   if(e.boss){state.bossesDefeated.push(state.kills);state.quests.elite.progress=1;state.log.unshift("Guardian defeated! The meadow trembles.");}
   if(Math.random()<(e.boss ? 0.1 : 0.48)&&state.inventory.length<30){
    const pool=GameData.items;const item={...pool[Math.floor(Math.random()*pool.length)]};
-   state.inventory.push(item);state.log.unshift(`Found ${item.name} (${item.rarity})`);
+   state.inventory.push(item);window.AetherAudio?.sfx("loot");state.log.unshift(`Found ${item.name} (${item.rarity})`);
   }
   if(!e.boss&&state.quests.slimes.progress<state.quests.slimes.goal)state.quests.slimes.progress++;
   while(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext=Math.floor(state.xpNext*1.32);state.maxHp+=10;state.hp=state.maxHp;state.attack+=2;state.skillPoints++;state.levelUp=true;state.log.unshift("Level up! You gained a skill point.");}
@@ -37,7 +37,7 @@ const Combat={
  enemyAttack(state){
   const damage=Math.max(1,state.enemy.attack-state.defense);
   if(Date.now()<state.invulnerableUntil){state.log.unshift("Dodge! You avoided the attack.");return;}
-  state.hp=Math.max(0,state.hp-damage);state.log.unshift(`${state.enemy.name} hits you for ${damage}`);
+  state.hp=Math.max(0,state.hp-damage);window.AetherAudio?.sfx("hit");state.log.unshift(`${state.enemy.name} hits you for ${damage}`);
   if(state.hp===0){state.hp=Math.ceil(state.maxHp*.55);state.gold=Math.max(0,state.gold-Math.floor(state.gold*.05));state.enemy=null;state.log.unshift("You fell in battle and returned to the waystone.");}
  }
 };
