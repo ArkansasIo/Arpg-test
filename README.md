@@ -1,35 +1,40 @@
 # Realms of Aelmoor — ARPG Test
 
-A browser-playable, top-down fantasy action RPG prototype built with vanilla HTML, CSS and JavaScript. No build step or external dependencies are required.
+A browser-playable top-down fantasy action RPG prototype built with vanilla HTML, CSS and JavaScript. No build step or external dependencies are required.
+
+## Game modes
+
+- **[Top-down Action RPG](index.html):** real-time movement, weapon attacks, class skills, dodge, equipment and dungeon encounters.
+- **[Auto Battle Idle RPG](auto-battle.html):** automatic combat, enemy progression, guardian bosses, upgrades, randomized loot, milestones and offline rewards.
 
 ## Run locally
-Open `index.html` in a modern browser, or serve this folder with any static HTTP server.
+Open `index.html` or `auto-battle.html` in a modern browser, or serve this folder with any static HTTP server.
 
-## Controls
+## Action RPG controls
 - **WASD / Arrow keys:** Move
 - **Mouse click / Space:** Basic weapon attack
-- **Q:** Class skill (5-second cooldown)
+- **Q:** Class skill
 - **1:** Healing potion
-- **Shift:** Dodge with a short invulnerability window
+- **Shift:** Dodge
 - **Inventory click:** Equip an item
 - **Enter Dungeon:** Start or leave the five-wave Forgotten Cellar
 
-## Implemented systems
-- Three selectable classes: Vanguard, Arcanist and Ranger
-- Top-down canvas movement and chasing enemy AI
-- Contact attacks, boss wind-up telegraphs and dodge invulnerability
-- Class skill damage, critical hits and healing potions
-- Guardian boss milestones and five-wave dungeon run
-- XP, levels, gold, stages and spendable skill points
-- Random equipment drops, rarity tiers, six equipment slots and inventory
-- Kill, guardian and dungeon quests with claimable gold rewards
-- Local browser autosave and responsive desktop/mobile interface
+## Auto Battle Idle RPG
+- Automatic hero and enemy combat with critical hits and enemy retaliation
+- Four regions with scaling enemies and guardian bosses every ten stages
+- Gold, gems, XP, levels and automatic stage advancement
+- Weapon, armor and vitality upgrades with escalating costs
+- Random Common, Rare, Epic and Legendary equipment
+- Equipment inventory and equip actions
+- Milestone tracker
+- Local browser saves and up to eight hours of offline gold simulation
+- Pause, resume and skip-stage controls
 
 ## GitHub Pages
-A GitHub Actions workflow in `.github/workflows/pages.yml` publishes the repository root on pushes to `main`. In repository **Settings → Pages**, ensure the source is configured for **GitHub Actions**. The first deployment must complete before the Pages URL becomes available.
+A GitHub Actions workflow in `.github/workflows/pages.yml` publishes the repository root on pushes to `main`. In repository **Settings → Pages**, ensure the source is configured for **GitHub Actions**.
 
 ## Prototype scope
-This is a single-player, client-side prototype. Multiplayer networking, server-authoritative combat, accounts, matchmaking, cross-device cloud saves, PvP, full map-based dungeons, raids, crafting and production anti-cheat are not implemented yet. Save data is stored in the current browser's localStorage.
+Both modes are single-player, client-side prototypes. Saves are local to the current browser. Multiplayer networking, server-authoritative combat, accounts, cloud saves, PvP and production anti-cheat are not implemented.
 
 ## License
 All rights reserved unless the repository owner adds a different license.
