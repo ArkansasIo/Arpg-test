@@ -1,32 +1,35 @@
 # Realms of Aelmoor — ARPG Test
 
-A lightweight, browser-playable top-down fantasy action RPG built with vanilla HTML, CSS and JavaScript. No build step or external dependencies are required.
+A browser-playable, top-down fantasy action RPG prototype built with vanilla HTML, CSS and JavaScript. No build step or external dependencies are required.
 
-## Run
-Open `index.html` in a modern browser, or serve this folder with any static HTTP server. GitHub Pages can publish the repository root directly.
+## Run locally
+Open `index.html` in a modern browser, or serve this folder with any static HTTP server.
 
 ## Controls
 - **WASD / Arrow keys:** Move
 - **Mouse click / Space:** Basic weapon attack
-- **Q:** Arc Strike skill
+- **Q:** Class skill (5-second cooldown)
 - **1:** Healing potion
-- **Shift:** Dodge
+- **Shift:** Dodge with a short invulnerability window
+- **Inventory click:** Equip an item
+- **Enter Dungeon:** Start or leave the five-wave Forgotten Cellar
 
-## Current systems
-- Top-down canvas arena and player movement
-- Vanguard, Arcanist and Ranger class data
-- Enemy spawning, contact damage and simple boss milestones
-- Basic attacks, critical hits, Arc Strike and dodge invulnerability
-- XP, levels, gold and stage progression
-- Random equipment drops, rarity tiers, inventory and equipment slots
-- Healing potions, quest/log panels and local autosave
-- Responsive desktop/mobile layout
+## Implemented systems
+- Three selectable classes: Vanguard, Arcanist and Ranger
+- Top-down canvas movement and chasing enemy AI
+- Contact attacks, boss wind-up telegraphs and dodge invulnerability
+- Class skill damage, critical hits and healing potions
+- Guardian boss milestones and five-wave dungeon run
+- XP, levels, gold, stages and spendable skill points
+- Random equipment drops, rarity tiers, six equipment slots and inventory
+- Kill, guardian and dungeon quests with claimable gold rewards
+- Local browser autosave and responsive desktop/mobile interface
 
 ## GitHub Pages
-In repository Settings → Pages, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+A GitHub Actions workflow in `.github/workflows/pages.yml` publishes the repository root on pushes to `main`. In repository **Settings → Pages**, ensure the source is configured for **GitHub Actions**. The first deployment must complete before the Pages URL becomes available.
 
-## Scope
-This is a playable prototype foundation. It is single-player and client-side: multiplayer, authoritative server combat, account authentication, matchmaking, persistence across devices, full dungeon maps, PvP, and production anti-cheat are not implemented. Browser localStorage is not a cloud save.
+## Prototype scope
+This is a single-player, client-side prototype. Multiplayer networking, server-authoritative combat, accounts, matchmaking, cross-device cloud saves, PvP, full map-based dungeons, raids, crafting and production anti-cheat are not implemented yet. Save data is stored in the current browser's localStorage.
 
 ## License
 All rights reserved unless the repository owner adds a different license.
