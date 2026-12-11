@@ -54,3 +54,24 @@ The main action RPG now includes a local-persistence Realm Systems hub:
 - Companion roster, roles, summoning and training
 
 The new systems persist locally in the browser and integrate character gold, XP, attack, defense and inventory with the existing action RPG save. These are playable single-player prototype simulations; true online guild warfare, matchmaking, raid groups, shared world state and server-authoritative character data require a multiplayer backend.
+
+
+## Aether Crawl complete package additions
+
+### Visual asset source files
+- `assets/aether-emblem.svg` — original purple crystal and antique-gold crest.
+- `assets/realm-background.svg` — original dark-fantasy realm/citadel landscape used by the action arena.
+- `assets/class-portraits.svg` — six portrait-panel illustrations for class archetypes.
+- `assets/creatures.svg` — original vector creature sprite sheet (meadow beast, undead guardian, void creature and blood demon).
+- `assets/items.svg` — original weapon, rune, gem and relic icon sheet.
+
+### Audio engine
+- `audio/audio-engine.js` — original procedural score generated locally with the Web Audio API, including a looping ambient fantasy progression and synthesized UI confirmation, attack, magic, loot, level-up, boss, hit and healing cues. No external copyrighted music or audio dependencies are used. Browsers require a user interaction before audio can begin.
+
+### MMORPG-style interface
+- `css/aether-ui.css` and `js/aether-ui.js` — ornate top navigation, bottom action dock, modal windows, character sheet, inventory, talent paths, quest journal, map, party/social, professions, guild and settings windows.
+- `js/aether-ui.js` reads the existing action RPG local save; the Realm Systems hub remains below the arena.
+- The auto-battle page also includes the procedural audio engine and music toggle.
+
+### Running and limitations
+Open `index.html` for real-time action combat or `auto-battle.html` for idle combat. Use a local static server or GitHub Pages. Audio is synthesized at runtime rather than shipped as MP3/WAV recordings. The supplied SVGs are editable vector source art; they are starter asset sheets, not a complete frame-by-frame animation library. Party finder, live chat, online guilds, matchmaking and server-authoritative raids/PvP still require a multiplayer backend.
