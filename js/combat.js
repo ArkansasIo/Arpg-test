@@ -14,7 +14,7 @@ const Combat={
   state.enemy=null;state.kills++;state.gold+=e.gold;state.xp+=e.xp;
   state.log.unshift(`Defeated ${e.name} · +${e.xp} XP · +${e.gold} gold`);
   if(e.boss){state.bossesDefeated.push(state.kills);state.quests.elite.progress=1;state.log.unshift("Guardian defeated! The meadow trembles.");}
-  if(Math.random()<(e.boss?.100:.48)&&state.inventory.length<30){
+  if(Math.random()<(e.boss ? 0.1 : 0.48)&&state.inventory.length<30){
    const pool=GameData.items;const item={...pool[Math.floor(Math.random()*pool.length)]};
    state.inventory.push(item);state.log.unshift(`Found ${item.name} (${item.rarity})`);
   }
