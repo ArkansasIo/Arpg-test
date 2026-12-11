@@ -4,7 +4,8 @@ const safeLoad=()=>{try{return JSON.parse(localStorage.getItem("aelmoor-save"))|
 const saved=safeLoad(),cls=GameData.classes[saved.className]||GameData.classes.Vanguard;
 const defaults={version:2,className:"Vanguard",x:380,y:450,hp:cls.hp,maxHp:cls.hp,attack:cls.attack,defense:cls.defense,crit:cls.crit,level:1,xp:0,xpNext:50,gold:0,kills:0,stage:1,inventory:[],equipment:{},log:["Your journey begins in the Whispering Meadow."],enemy:null,potions:3,started:false,keys:{},lastAttack:0,invulnerableUntil:0,playerSize:15,skillPoints:0,bossesDefeated:[],quests:{slimes:{progress:0,goal:5,reward:35},elite:{progress:0,goal:1,reward:75},dungeon:{progress:0,goal:1,reward:100}},dungeon:null};
 const state={...defaults,...saved,quests:{...defaults.quests,...(saved.quests||{})},equipment:saved.equipment||{},inventory:saved.inventory||[],bossesDefeated:saved.bossesDefeated||[],keys:{}};
-let last=0,activeTab="loot",attackFlash=0;\nconst WORLD_BOUNDS={width:World.width,height:World.height};let camera={x:0,y:0};
+let last=0,activeTab="loot",attackFlash=0;
+const WORLD_BOUNDS={width:World.width,height:World.height};let camera={x:0,y:0};
 function save(){try{localStorage.setItem("aelmoor-save",JSON.stringify({...state,keys:{}}));}catch(e){state.log.unshift("Save storage is full. Remove items or export your save.");}}
 function stats(){let atk=state.attack,def=state.defense,crit=state.crit;Object.values(state.equipment).forEach(i=>{if(i){atk+=i.attack||0;def+=i.defense||0;crit+=i.crit||0;}});return{atk,def,crit};}
 function renderTab(){
