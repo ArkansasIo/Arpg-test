@@ -1,1 +1,43 @@
-const Combat={spawnEnemy(state,canvas){const boss=state.kills>0&&state.kills%10===0;const base=boss?GameData.boss:GameData.enemies[Math.floor(Math.random()*GameData.enemies.length)];const scale=1+Math.floor(state.stage/5)*.22;state.enemy={...base,maxHp:Math.floor(base.hp*scale),hp:Math.floor(base.hp*scale),attack:Math.floor(base.attack*scale),x:canvas.width*.72,y:canvas.height*.48,attackTimer:0,boss};return state.enemy;},hit(state,amount){if(!state.enemy)return null;state.enemy.hp=Math.max(0,state.enemy.hp-amount);if(state.enemy.hp===0){const e=state.enemy;state.kills++;state.gold+=e.gold;state.xp+=e.xp;state.log.unshift(`Defeated ${e.name} · +${e.xp} XP · +${e.gold} gold`);if(Math.random()<.55){const item={...GameData.items[Math.floor(Math.random()*GameData.items.length)]};state.inventory.push(item);state.log.unshift(`Found ${item.name} (${item.rarity})`);}if(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext=Math.floor(state.xpNext*1.35);state.maxHp+=12;state.hp=state.maxHp;state.attack+=2;state.defense+=1;state.levelUp=true;}if(state.kills%5===0)state.stage++;return e;}return null;},enemyAttack(state){if(!state.enemy)return;const damage=Math.max(1,state.enemy.attack-state.defense);state.hp=Math.max(0,state.hp-damage);state.log.unshift(`${state.enemy.name} hits you for ${damage}`);if(state.hp===0){state.hp=Math.ceil(state.maxHp*.5);state.gold=Math.max(0,state.gold- Math.floor(state.gold*.08));state.log.unshift("You were defeated. You recover at the waystone.");state.enemy=null;}}};
+const Combat={
+ spawnEnemy(state,canvas,forceBoss=false){
+  const boss=forceBoss||(state.kills>0&&state.kills%10===0&&!state.bossesDefeated.includes(state.kills));
+  const base=boss?GameData.boss:GameData.enemies[Math.floor(Math.random()*GameData.enemies.length)];
+  const scale=1+Math.floor(state.stage/5)*.22+(state.dungeon?state.dungeon.wave*.12:0);
+  const hp=Math.floor(base.hp*scale);
+  state.enemy={...base,maxHp:hp,hp,x:canvas.width*.72,y:canvas.height*.48,attackTimer:0,windup:0,boss};
+  return state.enemy;
+ },
+ hit(state,amount){
+  const e=state.enemy;if(!e)return null;
+  e.hp=Math.max(0,e.hp-amount);
+  if(e.hp>0)return null;
+  state.enemy=null;state.kills++;state.gold+=e.gold;state.xp+=e.xp;
+  state.log.unshift(`Defeated ${e.name} · +${e.xp} XP · +${e.gold} gold`);
+  if(e.boss){state.bossesDefeated.push(state.kills);state.quests.elite.progress=1;state.log.unshift("Guardian defeated! The meadow trembles.");}
+  if(Math.random()<(e.boss?.100:.48)&&state.inventory.length<30){
+   const pool=GameData.items;const item={...pool[Math.floor(Math.random()*pool.length)]};
+   state.inventory.push(item);state.log.unshift(`Found ${item.name} (${item.rarity})`);
+  }
+  if(!e.boss&&state.quests.slimes.progress<state.quests.slimes.goal)state.quests.slimes.progress++;
+  while(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext=Math.floor(state.xpNext*1.32);state.maxHp+=10;state.hp=state.maxHp;state.attack+=2;state.skillPoints++;state.levelUp=true;state.log.unshift("Level up! You gained a skill point.");}
+  if(state.kills%5===0)state.stage++;
+  return e;
+ },
+ tick(state,dt,canvas){
+  const e=state.enemy;if(!e)return;
+  const dx=state.x-e.x,dy=state.y-e.y,dist=Math.hypot(dx,dy)||1;
+  if(dist>e.size+state.playerSize+7){e.x+=dx/dist*e.speed*dt;e.y+=dy/dist*e.speed*dt;}
+  e.x=Math.max(e.size,Math.min(canvas.width-e.size,e.x));e.y=Math.max(e.size,Math.min(canvas.height-e.size,e.y));
+  e.attackTimer-=dt;
+  if(e.attackTimer<=0&&dist<e.size+state.playerSize+32){
+   if(e.boss){e.windup=.55;e.attackTimer=2.1;}else{this.enemyAttack(state);e.attackTimer=1.35;}
+  }
+  if(e.windup>0){e.windup-=dt;if(e.windup<=0&&Math.hypot(state.x-e.x,state.y-e.y)<e.size+state.playerSize+65)this.enemyAttack(state);}
+ },
+ enemyAttack(state){
+  const damage=Math.max(1,state.enemy.attack-state.defense);
+  if(Date.now()<state.invulnerableUntil){state.log.unshift("Dodge! You avoided the attack.");return;}
+  state.hp=Math.max(0,state.hp-damage);state.log.unshift(`${state.enemy.name} hits you for ${damage}`);
+  if(state.hp===0){state.hp=Math.ceil(state.maxHp*.55);state.gold=Math.max(0,state.gold-Math.floor(state.gold*.05));state.enemy=null;state.log.unshift("You fell in battle and returned to the waystone.");}
+ }
+};
