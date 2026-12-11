@@ -38,3 +38,19 @@ Both modes are single-player, client-side prototypes. Saves are local to the cur
 
 ## License
 All rights reserved unless the repository owner adds a different license.
+
+
+## Expanded RPG systems
+The main action RPG now includes a local-persistence Realm Systems hub:
+
+- Character profile, currencies and mount unlock
+- Talent tree with weapon, cleave, arcane, guardian, precision and ultimate talents
+- Eleven professions: mining, herbalism, skinning, blacksmithing, alchemy, tailoring, leatherworking, engineering, cooking, fishing and archaeology
+- Gathering materials, profession ranks and two-primary-profession specialization
+- Gear forge: affix rerolls, tempering, masterworking and legendary aspect collection
+- Nightmare dungeon tiers, rifts, raid encounters and loot rewards
+- World boss encounters, public events, boonstone and riftstone territory objectives
+- Guild progression, contributions, siege skirmishes, PvP arena ranks and honor
+- Companion roster, roles, summoning and training
+
+The new systems persist locally in the browser and integrate character gold, XP, attack, defense and inventory with the existing action RPG save. These are playable single-player prototype simulations; true online guild warfare, matchmaking, raid groups, shared world state and server-authoritative character data require a multiplayer backend.
